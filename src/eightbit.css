@@ -1,0 +1,186 @@
+/* 8-bit look for the default theme (Danish shares it). Everything is scoped to html[data-theme='default'] so Lars is untouched.
+   Rules: square pixels only (no radius, no blur, no smooth gradients), flat colors, stepped motion. */
+html[data-theme='default'] {
+  --bg1: #7ecbff;
+  --ink: #1a1033;
+  --muted: #241a4a;
+  --card: #ffffff;
+  --line: #1a1033;
+  --pink: #e6276b;
+  --orange: #c95100;
+  --violet: #3b3bd6;
+  --mint: #0b7f45;
+  --coral: #d81e2c;
+  --yellow: #ffd93d;
+  --grad: var(--pink);
+  --grad-cool: var(--violet);
+  --display: 'Press Start 2P', monospace;
+  /* a 4px outline with notched corners, then the same plus a hard drop shadow */
+  --outline: -4px 0 0 var(--ink), 4px 0 0 var(--ink), 0 -4px 0 var(--ink), 0 4px 0 var(--ink);
+  --shadow: var(--outline), 8px 8px 0 rgba(26, 16, 51, 0.35);
+  --cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320' shape-rendering='crispEdges' fill='%23fff'%3E%3Cpath d='M40 60h16V44h16V28h48v16h16v-8h32v24h16v20H40z'/%3E%3Cpath d='M290 220h12v-12h24v-12h36v12h12v12h24v16H290z'/%3E%3C/svg%3E");
+  --bricks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'%3E%3Cpath fill='%23b5562b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%231a1033' d='M0 12h32v4H0zM0 28h32v4H0zM12 0h4v12h-4zM28 16h4v12h-4z'/%3E%3C/svg%3E");
+  font-family: 'Pixelify Sans', monospace;
+  font-weight: 500;
+}
+/* !important beats the base file's per-element radii, pseudo-elements included */
+html[data-theme='default'] *, html[data-theme='default'] *::before, html[data-theme='default'] *::after { border-radius: 0 !important; }
+
+/* blue sky, drifting pixel clouds, brick ground */
+html[data-theme='default'] body { background: var(--bg1); }
+html[data-theme='default'] body::before {
+  content: ''; position: fixed; z-index: -2; inset: 0; width: auto; height: auto; filter: none; opacity: 0.85;
+  background: var(--cloud) repeat; animation: clouds 60s steps(120) infinite;
+}
+html[data-theme='default'] body::after {
+  content: ''; position: fixed; z-index: -1; inset: auto 0 0 0; width: auto; height: 40px; filter: none; opacity: 1; animation: none;
+  background: var(--bricks); border-top: 8px solid #2fbf4a; box-shadow: 0 -4px 0 var(--ink);
+}
+@keyframes clouds { to { background-position: 480px 0; } }
+html[data-theme='default'] .lava { display: none; }
+html[data-theme='default'] .screen { padding-bottom: 72px; }
+
+/* type: the pixel display font is very wide, so sizes stay modest */
+html[data-theme='default'] :is(h1, h2, header, .code, .quiplash, .winner-title, .quiz-points, .countdown, button, .link, label, .rank, .score, .podium-score) {
+  font-family: var(--display); font-weight: 400; letter-spacing: 0;
+}
+html[data-theme='default'] :is(h1, h2) { text-transform: uppercase; line-height: 1.5; overflow-wrap: anywhere; text-shadow: 3px 3px 0 #fff; }
+html[data-theme='default'] h1 { font-size: 1.5rem; }
+html[data-theme='default'] h2 { font-size: 1.1rem; }
+html[data-theme='default'] header { font-size: 0.75em; line-height: 1.6; color: var(--ink); text-transform: uppercase; }
+html[data-theme='default'] .muted { color: var(--muted); font-weight: 600; }
+html[data-theme='default'] label { color: var(--ink); font-size: 0.7rem; line-height: 1.8; text-transform: uppercase; }
+
+/* prompts read like an RPG dialog box: body font, so long sentences stay legible */
+html[data-theme='default'] :is(h1.prompt, .phone h2.prompt) {
+  font-family: inherit; font-weight: 700; text-transform: none; text-shadow: none; line-height: 1.2;
+  width: fit-content; max-width: calc(100% - 16px); margin: 28px auto; padding: 18px 28px; background: #fff; box-shadow: var(--shadow);
+}
+
+/* cards are pixel boxes */
+html[data-theme='default'] :is(.join, .answer, .finals li, .scoreboard li, .chips li, .notice, .phone footer, button.choice) {
+  background: #fff; border: 0; box-shadow: var(--shadow); backdrop-filter: none;
+}
+html[data-theme='default'] :is(.chips, .scoreboard) { gap: 18px; padding: 4px; }
+html[data-theme='default'] .scoreboard li { margin: 16px 0; }
+html[data-theme='default'] .notice { background: var(--yellow); }
+html[data-theme='default'] .join { margin: 4px; }
+html[data-theme='default'] .answer .text { font-weight: 700; }
+html[data-theme='default'] :is(.answer, .finals) .meta { color: var(--violet); font-weight: 700; }
+html[data-theme='default'] .answer { position: relative; }
+html[data-theme='default'] .answer.winner { background: var(--yellow); transform: translateY(-8px); }
+html[data-theme='default'] .answer.winner::after {
+  content: '★'; position: absolute; top: -28px; right: -18px; width: 56px; height: 56px; display: grid; place-items: center;
+  font-size: 2rem; background: var(--pink); color: #fff; box-shadow: var(--outline); animation: blink 0.8s steps(1) infinite;
+}
+
+/* big shouting words */
+html[data-theme='default'] :is(.code, .quiplash, .winner-title, .quiz-points) {
+  background: none; -webkit-text-fill-color: initial; color: var(--pink); text-shadow: 4px 4px 0 var(--ink);
+}
+html[data-theme='default'] .code { font-size: 2.6rem; margin: 16px 0; }
+html[data-theme='default'] .quiz-points { font-size: 2rem; }
+html[data-theme='default'] .quiplash {
+  width: fit-content; margin: 28px auto; padding: 20px 28px; font-size: 2rem !important; background: var(--coral); color: var(--yellow);
+  box-shadow: var(--shadow); animation: blink 0.6s steps(1) infinite;
+}
+@keyframes blink { 50% { filter: brightness(1.35); } }
+
+/* buttons: arcade keys with a bevel that press down */
+html[data-theme='default'] :is(button, input, textarea, .link) {
+  background: #fff; color: var(--ink); border: 0; box-shadow: var(--shadow); margin: 10px 4px; transition: none;
+}
+html[data-theme='default'] :is(input, textarea, button.big, .link.big) { width: calc(100% - 8px); }
+html[data-theme='default'] :is(button, .link) {
+  font-size: 0.75rem; line-height: 1.6; text-transform: uppercase; box-shadow: inset -4px -4px 0 rgba(26, 16, 51, 0.3), var(--shadow);
+}
+html[data-theme='default'] :is(button.big, .link.big) { font-size: 0.9rem; }
+html[data-theme='default'] :is(button:hover:not(:disabled), .link:hover) {
+  transform: translate(-2px, -2px); box-shadow: inset -4px -4px 0 rgba(26, 16, 51, 0.3), var(--shadow);
+}
+html[data-theme='default'] button:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: inset 4px 4px 0 rgba(26, 16, 51, 0.3), var(--outline); }
+html[data-theme='default'] button:disabled { opacity: 1; background: #c9c7d6; color: #55506e; }
+html[data-theme='default'] :is(button.primary, .link.primary) { background: var(--pink); color: #fff; text-shadow: 2px 2px 0 var(--ink); }
+html[data-theme='default'] button.danger { color: var(--coral); }
+html[data-theme='default'] button.big.choice { font-family: inherit; font-size: 1.1rem; font-weight: 700; text-transform: none; }
+html[data-theme='default'] button.choice.picked { background: var(--yellow); color: var(--ink); }
+html[data-theme='default'] :is(input, textarea) { font-weight: 700; font-size: 1.15rem; box-shadow: var(--shadow); }
+html[data-theme='default'] :is(input, textarea):focus { background: #fff8c9; }
+html[data-theme='default'] :is(button, input, textarea, .link, a):focus-visible { outline: 4px dashed var(--pink); outline-offset: 8px; }
+html[data-theme='default'] .avatar-btn { font-size: 1.5rem; margin: 4px; padding: 6px 0; }
+html[data-theme='default'] .avatar-btn.picked { background: var(--yellow); transform: translateY(-4px); }
+html[data-theme='default'] .avatars { gap: 8px; }
+html[data-theme='default'] .mute { background: var(--yellow); bottom: 62px; font-size: 0.65rem; }
+html[data-theme='default'] .phone footer { bottom: 56px; }
+html[data-theme='default'] .phone footer button { margin: 4px; }
+
+/* timer */
+html[data-theme='default'] .countdown { font-size: 1.2rem; background: var(--yellow); color: var(--ink); box-shadow: var(--shadow); }
+html[data-theme='default'] .countdown.urgent { background: var(--coral); color: #fff; animation: blink 0.5s steps(1) infinite; }
+
+/* lists */
+html[data-theme='default'] .chips li.done { background: var(--mint); color: #fff; }
+html[data-theme='default'] .chips li.gone { opacity: 0.6; }
+html[data-theme='default'] .scoreboard li:first-child { background: var(--yellow); color: var(--ink); }
+html[data-theme='default'] .scoreboard li:first-child .rank { color: var(--ink); }
+html[data-theme='default'] .scoreboard .rank { font-size: 0.8em; color: var(--pink); }
+html[data-theme='default'] .scoreboard .score { font-size: 0.8em; }
+html[data-theme='default'] .scoreboard li.me { background: #cfe0ff; }
+html[data-theme='default'] .scoreboard.plain { gap: 0 24px; }
+html[data-theme='default'] .scoreboard.plain li:first-child { background: #fff; }
+html[data-theme='default'] .scoreboard.plain li:first-child .rank { color: var(--pink); }
+html[data-theme='default'] .scoreboard.plain li { margin: 8px 0; }
+
+/* quiz: four solid answer blocks */
+html[data-theme='default'] .quiz-option { font-weight: 700; color: #fff; text-shadow: 2px 2px 0 var(--ink); box-shadow: var(--shadow); margin: 4px; }
+html[data-theme='default'] .quiz-option.correct { transform: translateY(-6px); box-shadow: 0 0 0 6px #fff, 0 0 0 12px var(--ink); }
+html[data-theme='default'] .quiz-count { background: #fff; color: var(--ink); text-shadow: none; }
+html[data-theme='default'] :is(.quiz-0, button.quiz-btn.quiz-0) { background: var(--pink); }
+html[data-theme='default'] :is(.quiz-1, button.quiz-btn.quiz-1) { background: var(--violet); }
+html[data-theme='default'] :is(.quiz-2, button.quiz-btn.quiz-2) { background: var(--mint); }
+html[data-theme='default'] :is(.quiz-3, button.quiz-btn.quiz-3) { background: var(--orange); }
+html[data-theme='default'] button.big.quiz-btn { color: #fff; font-family: inherit; font-size: 1.15rem; font-weight: 700; text-transform: none; text-shadow: 2px 2px 0 var(--ink); }
+html[data-theme='default'] button.quiz-btn.picked { box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--ink); }
+
+/* podium */
+html[data-theme='default'] .podium-bar { box-shadow: var(--outline); }
+html[data-theme='default'] .place-1 .podium-bar { background: var(--yellow); }
+html[data-theme='default'] .place-2 .podium-bar { background: #d9dfee; }
+html[data-theme='default'] .place-3 .podium-bar { background: #e8955a; }
+html[data-theme='default'] .podium-name { font-weight: 700; }
+html[data-theme='default'] .podium-score { color: var(--ink); font-size: 1rem; margin: 6px 0 14px; }
+html[data-theme='default'] .shown .podium-bar { animation-timing-function: steps(6); }
+html[data-theme='default'] .place-1.shown .podium-avatar { animation: podium-drop 0.7s steps(5) 0.45s both; }
+
+/* overlay and logo */
+html[data-theme='default'] .overlay { background: rgba(126, 203, 255, 0.97); backdrop-filter: none; }
+html[data-theme='default'] .logo { width: min(340px, 88%); filter: none; animation: logo-hop 1.6s steps(1) infinite; }
+@keyframes logo-hop { 50% { transform: translateY(-6px); } }
+
+/* things appear in chunky frames instead of fading */
+html[data-theme='default'] :is(.screen, section, .chips li, .scoreboard li) { animation: blip 0.2s steps(3) both; }
+@keyframes blip { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* big screen */
+html[data-theme='default'] .host h1 { font-size: clamp(1.6rem, 3vw, 2.8rem); }
+html[data-theme='default'] .host h2 { font-size: 1.5rem; }
+html[data-theme='default'] .host h1.prompt { font-size: clamp(2.4rem, 4.6vw, 4.8rem); padding: 32px 52px; max-width: 90%; }
+html[data-theme='default'] .host .answer .text { font-size: 3.2rem; line-height: 1.1; }
+html[data-theme='default'] .host .answer { padding: 36px; min-height: 240px; }
+html[data-theme='default'] .host .countdown { font-size: 1.8rem; }
+html[data-theme='default'] .host .code { font-size: 4.5rem; }
+html[data-theme='default'] .host .quiz-option { font-size: 2.2rem; padding: 20px 28px; }
+html[data-theme='default'] .host .quiz-options + p { margin: 12px 0 0; }
+html[data-theme='default'] .host section:has(.quiz-options) h1.prompt { font-size: clamp(2rem, 3.4vw, 3.4rem); margin: 8px auto 24px; padding: 20px 40px; }
+html[data-theme='default'] .duel { gap: 40px; }
+
+@media (max-width: 900px) {
+  html[data-theme='default'] .host h1.prompt { font-size: 2.2rem; padding: 20px 24px; }
+  html[data-theme='default'] .host .code { font-size: 3rem; }
+}
+
+/* voting and reveal must fit a 16:9 screen, even with a two-line prompt */
+html[data-theme='default'] .host section:has(.duel) h1.prompt { font-size: clamp(2rem, 3.6vw, 3.6rem); margin: 8px auto 24px; padding: 20px 40px; }
+html[data-theme='default'] .host .duel + .quiplash { margin: 20px auto 0; }
+html[data-theme='default'] .host section:has(.duel) .answer { padding: 24px 32px; min-height: 200px; }
+html[data-theme='default'] .host section:has(.duel) .duel ~ p { margin: 16px 0 0; }

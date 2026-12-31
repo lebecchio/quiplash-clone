@@ -72,17 +72,17 @@ export function playPlace() {
   kick.connect(gain).connect(c.destination);
   kick.start(t);
   kick.stop(t + 0.35);
-  tone(c, 880, t + 0.05, 0.25, 'triangle', 0.25);
-  tone(c, 1318, t + 0.12, 0.3, 'triangle', 0.2);
+  tone(c, 880, t + 0.05, 0.25, 'square', 0.12);
+  tone(c, 1318, t + 0.12, 0.3, 'square', 0.1);
 }
 
-/** Cymbal crash plus a rising brass arpeggio that lands on a held chord. */
+/** Cymbal crash plus a rising square-wave arpeggio that lands on a held chord. */
 export function playFanfare() {
   const c = audio();
   if (!c) return;
   const t = c.currentTime + 0.02;
   hit(c, t, 1.4, 5000, 0.4);
-  [523, 659, 784, 1047].forEach((f, i) => tone(c, f, t + i * 0.13, 0.35, 'sawtooth', 0.22, 2500));
+  [523, 659, 784, 1047].forEach((f, i) => tone(c, f, t + i * 0.13, 0.35, 'square', 0.12, 4000));
   const chord = t + 0.55;
-  [523, 659, 784, 1047, 1319].forEach((f) => tone(c, f, chord, 1.6, 'sawtooth', 0.16, 3200));
+  [523, 659, 784, 1047, 1319].forEach((f) => tone(c, f, chord, 1.6, 'square', 0.07, 4000));
 }

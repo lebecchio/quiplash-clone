@@ -247,7 +247,6 @@ html[data-theme='lars'] .carousel .frame { border: 5px solid #e0a800; box-shadow
 html[data-theme='lars'] .carousel .caption { color: #ffe36b; }
 html[data-theme='lars'] .carousel { animation: sway 6s ease-in-out infinite alternate; }
 @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(2deg); } }
-.lars-link { background: #fff6c9; color: #0d6e34; border-color: #1fa653; font-weight: 600; }
 
 /* ---------- Logo ---------- */
 .logo-title { margin: 0 0 8px; text-align: center; }

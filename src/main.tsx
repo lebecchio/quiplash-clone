@@ -8,7 +8,7 @@ import { HostApp } from './host/HostApp';
 import { clearSavedState } from './host/persist';
 import { PhoneApp } from './phone/PhoneApp';
 import './styles.css';
-import './gameshow.css';
+import './eightbit.css';
 
 type Route =
   | { name: 'home'; theme: ThemeId }
@@ -82,9 +82,6 @@ function ThemePicker() {
       <h1>Which version?</h1>
       <a className="big primary link" href="#/host?theme=default">
         {THEMES.default.title}
-      </a>
-      <a className="big link lars-link" href="#/host?theme=lars">
-        {THEMES.lars.emoji} Lars version
       </a>
       <a className="big link" href="#/host?theme=da">
         🇩🇰 Dansk version

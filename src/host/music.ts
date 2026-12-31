@@ -1,5 +1,5 @@
 /**
- * A bouncy synthesized funk loop for the lobby, made with Web Audio so there are no
+ * A bouncy synthesized chiptune loop for the lobby, made with Web Audio so there are no
  * audio files to license or download.
  */
 const BPM = 112;
@@ -66,8 +66,8 @@ export class LobbyMusic {
       const bar = s >> 4;
       const i = s & 15;
       const t = this.nextTime + (i % 2 === 1 ? STEP * SWING : 0);
-      if (BASS[bar][i]) this.tone(midi(BASS[bar][i]), t, STEP * 1.6, 'sawtooth', 0.5, 500);
-      if (!this.quiet && LEAD[bar][i]) this.tone(midi(LEAD[bar][i]), t, STEP * 2.2, 'triangle', 0.35, 4000);
+      if (BASS[bar][i]) this.tone(midi(BASS[bar][i]), t, STEP * 1.6, 'triangle', 0.7, 2000);
+      if (!this.quiet && LEAD[bar][i]) this.tone(midi(LEAD[bar][i]), t, STEP * 2.2, 'square', 0.12, 4000);
       if (i % 4 === 0) this.kick(t);
       if (i % 8 === 4) this.hit(t, 0.12, 1800, 0.5);
       if (i % 2 === 1) this.hit(t, 0.03, 7000, 0.18);
