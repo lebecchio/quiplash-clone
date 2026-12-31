@@ -1,9 +1,10 @@
 /* 8-bit look for the default theme (Danish shares it). Everything is scoped to html[data-theme='default'] so Lars is untouched.
    Rules: square pixels only (no radius, no blur, no smooth gradients), flat colors, stepped motion. */
 html[data-theme='default'] {
-  --bg1: #7ecbff;
+  --bg1: #24134a;
+  --page-ink: #fff6e0;
   --ink: #1a1033;
-  --muted: #241a4a;
+  --muted: #cdbbff;
   --card: #ffffff;
   --line: #1a1033;
   --pink: #e6276b;
@@ -18,25 +19,30 @@ html[data-theme='default'] {
   /* a 4px outline with notched corners, then the same plus a hard drop shadow */
   --outline: -4px 0 0 var(--ink), 4px 0 0 var(--ink), 0 -4px 0 var(--ink), 0 4px 0 var(--ink);
   --shadow: var(--outline), 8px 8px 0 rgba(26, 16, 51, 0.35);
-  --cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320' shape-rendering='crispEdges' fill='%23fff'%3E%3Cpath d='M40 60h16V44h16V28h48v16h16v-8h32v24h16v20H40z'/%3E%3Cpath d='M290 220h12v-12h24v-12h36v12h12v12h24v16H290z'/%3E%3C/svg%3E");
-  --bricks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'%3E%3Cpath fill='%23b5562b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%231a1033' d='M0 12h32v4H0zM0 28h32v4H0zM12 0h4v12h-4zM28 16h4v12h-4z'/%3E%3C/svg%3E");
+  --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff6e0' d='M20 32h4v4h-4zM140 16h4v4h-4zM204 92h4v4h-4zM72 128h4v4h-4zM168 176h4v4h-4zM36 208h4v4h-4z'/%3E%3Cpath fill='%23ffd93d' d='M100 56h4v4h4v4h-4v4h-4v-4h-4v-4h4zM220 208h4v4h4v4h-4v4h-4v-4h-4v-4h4z'/%3E%3C/svg%3E");
   font-family: 'Pixelify Sans', monospace;
   font-weight: 500;
 }
 /* !important beats the base file's per-element radii, pseudo-elements included */
 html[data-theme='default'] *, html[data-theme='default'] *::before, html[data-theme='default'] *::after { border-radius: 0 !important; }
 
-/* blue sky, drifting pixel clouds, brick ground */
+/* a night-time game show stage: twinkling stars, marquee bulbs up top, checkerboard floor */
 html[data-theme='default'] body { background: var(--bg1); }
 html[data-theme='default'] body::before {
-  content: ''; position: fixed; z-index: -2; inset: 0; width: auto; height: auto; filter: none; opacity: 0.85;
-  background: var(--cloud) repeat; animation: clouds 60s steps(120) infinite;
+  content: ''; position: fixed; z-index: -2; inset: 0; width: auto; height: auto; filter: none; opacity: 1;
+  background: var(--stars) repeat; animation: twinkle 1.6s steps(1) infinite;
 }
 html[data-theme='default'] body::after {
   content: ''; position: fixed; z-index: -1; inset: auto 0 0 0; width: auto; height: 40px; filter: none; opacity: 1; animation: none;
-  background: var(--bricks); border-top: 8px solid #2fbf4a; box-shadow: 0 -4px 0 var(--ink);
+  background: repeating-conic-gradient(var(--pink) 0 25%, var(--ink) 0 50%) 0 0 / 40px 40px; border-top: 4px solid var(--yellow);
 }
-@keyframes clouds { to { background-position: 480px 0; } }
+html[data-theme='default'] .screen::before {
+  content: ''; position: fixed; top: 0; left: 0; right: 0; height: 8px; z-index: 4; pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--yellow) 0 8px, var(--ink) 8px 24px, var(--pink) 24px 32px, var(--ink) 32px 48px);
+  animation: bulbs 0.8s steps(1) infinite;
+}
+@keyframes twinkle { 50% { opacity: 0.45; } }
+@keyframes bulbs { 50% { background-position: 24px 0; } }
 html[data-theme='default'] .lava { display: none; }
 html[data-theme='default'] .screen { padding-bottom: 72px; }
 
@@ -44,12 +50,12 @@ html[data-theme='default'] .screen { padding-bottom: 72px; }
 html[data-theme='default'] :is(h1, h2, header, .code, .quiplash, .winner-title, .quiz-points, .countdown, button, .link, label, .rank, .score, .podium-score) {
   font-family: var(--display); font-weight: 400; letter-spacing: 0;
 }
-html[data-theme='default'] :is(h1, h2) { text-transform: uppercase; line-height: 1.5; overflow-wrap: anywhere; text-shadow: 3px 3px 0 #fff; }
+html[data-theme='default'] :is(h1, h2) { text-transform: uppercase; line-height: 1.5; overflow-wrap: anywhere; text-shadow: 3px 3px 0 var(--pink); }
 html[data-theme='default'] h1 { font-size: 1.5rem; }
 html[data-theme='default'] h2 { font-size: 1.1rem; }
-html[data-theme='default'] header { font-size: 0.75em; line-height: 1.6; color: var(--ink); text-transform: uppercase; }
+html[data-theme='default'] header { font-size: 0.75em; line-height: 1.6; color: var(--page-ink); text-transform: uppercase; }
 html[data-theme='default'] .muted { color: var(--muted); font-weight: 600; }
-html[data-theme='default'] label { color: var(--ink); font-size: 0.7rem; line-height: 1.8; text-transform: uppercase; }
+html[data-theme='default'] label { color: var(--yellow); font-size: 0.7rem; line-height: 1.8; text-transform: uppercase; }
 
 /* prompts read like an RPG dialog box: body font, so long sentences stay legible */
 html[data-theme='default'] :is(h1.prompt, .phone h2.prompt) {
@@ -64,6 +70,9 @@ html[data-theme='default'] :is(.join, .answer, .finals li, .scoreboard li, .chip
 html[data-theme='default'] :is(.chips, .scoreboard) { gap: 18px; padding: 4px; }
 html[data-theme='default'] .scoreboard li { margin: 16px 0; }
 html[data-theme='default'] .notice { background: var(--yellow); }
+/* cards stay light, so their text goes back to dark */
+html[data-theme='default'] :is(.join, .answer, .finals li, .scoreboard li, .chips li, .notice, .phone footer, h1.prompt, .phone h2.prompt) { color: var(--ink); --muted: #4a3d75; }
+html[data-theme='default'] a:not(.link) { color: var(--yellow); }
 html[data-theme='default'] .join { margin: 4px; }
 html[data-theme='default'] .answer .text { font-weight: 700; }
 html[data-theme='default'] :is(.answer, .finals) .meta { color: var(--violet); font-weight: 700; }
@@ -114,6 +123,8 @@ html[data-theme='default'] .mute { background: var(--yellow); bottom: 62px; font
 html[data-theme='default'] .phone footer { bottom: 56px; }
 html[data-theme='default'] .phone footer button { margin: 4px; }
 
+html[data-theme='default'] :is(.winner-title, .quiz-points) { color: var(--yellow); text-shadow: 4px 4px 0 var(--pink); }
+
 /* timer */
 html[data-theme='default'] .countdown { font-size: 1.2rem; background: var(--yellow); color: var(--ink); box-shadow: var(--shadow); }
 html[data-theme='default'] .countdown.urgent { background: var(--coral); color: #fff; animation: blink 0.5s steps(1) infinite; }
@@ -148,12 +159,12 @@ html[data-theme='default'] .place-1 .podium-bar { background: var(--yellow); }
 html[data-theme='default'] .place-2 .podium-bar { background: #d9dfee; }
 html[data-theme='default'] .place-3 .podium-bar { background: #e8955a; }
 html[data-theme='default'] .podium-name { font-weight: 700; }
-html[data-theme='default'] .podium-score { color: var(--ink); font-size: 1rem; margin: 6px 0 14px; }
+html[data-theme='default'] .podium-score { color: var(--yellow); font-size: 1rem; margin: 6px 0 14px; }
 html[data-theme='default'] .shown .podium-bar { animation-timing-function: steps(6); }
 html[data-theme='default'] .place-1.shown .podium-avatar { animation: podium-drop 0.7s steps(5) 0.45s both; }
 
 /* overlay and logo */
-html[data-theme='default'] .overlay { background: rgba(126, 203, 255, 0.97); backdrop-filter: none; }
+html[data-theme='default'] .overlay { background: rgba(36, 19, 74, 0.97); backdrop-filter: none; }
 html[data-theme='default'] .logo { width: min(340px, 88%); filter: none; animation: logo-hop 1.6s steps(1) infinite; }
 @keyframes logo-hop { 50% { transform: translateY(-6px); } }
 

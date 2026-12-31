@@ -8,10 +8,10 @@ Loud, cheeky, unserious. Three words: **brash, silly, showbiz**. The interface s
 
 ### Aesthetic Direction
 - **Direction**: 8-bit video game. Square pixels, notched pixel-box outlines, hard offset shadows, flat saturated colors, pixel fonts (Press Start 2P for headings, Pixelify Sans for reading text), stepped animation.
-- **Theme**: Bright base (sky blue, brick ground) with saturated accents (hot pink, blue, yellow, dark navy outlines).
+- **Theme**: Night-time game show stage (deep purple, pixel stars, marquee bulbs, checkerboard floor) with light cards and saturated accents (hot pink, yellow). Original art only: nothing that evokes a specific existing game.
 - **Scope**: Default theme only. The Lars/clover theme stays as is.
 - **Anti-references**: Pastel gradients, frosted glass/backdrop blur, soft blurred shadows, pill buttons with gradients, gradient text, purple-to-blue gradients, anything that reads as generic AI/SaaS output.
-- **Accessibility**: Keep text contrast strong (black on bright works well); respect prefers-reduced-motion; big tap targets on phones; large legible type on the host screen.
+- **Accessibility**: Keep text contrast strong (light on the dark stage, dark on cards); respect prefers-reduced-motion; big tap targets on phones; large legible type on the host screen.
 
 ### Design Principles
 1. **Hard edges over soft glow**: square outlines and solid offset shadows replace radius, blur, glass, and gradients.
